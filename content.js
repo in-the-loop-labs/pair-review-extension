@@ -48,18 +48,20 @@
   function createGitHubTab(pr) {
     const href = `pair-review://pr/${pr.owner}/${pr.repo}/${pr.number}`;
 
-    // Find an existing tab to clone its classes (CSS modules hashes change
-    // on every deploy, so we can't hardcode them).
-    const existingTab = document.querySelector('[role="tablist"] a[role="tab"]');
-    if (!existingTab) return null;
+    // Clone classes from an INACTIVE tab so we don't inherit the
+    // selected/active styling.  CSS modules hashes change on every deploy,
+    // so we can't hardcode class names.
+    const inactiveTab = document.querySelector(
+      '[role="tablist"] a[role="tab"][aria-selected="false"]'
+    );
+    if (!inactiveTab) return null;
 
     const tab = document.createElement("a");
     tab.id = BUTTON_ID;
     tab.href = href;
     tab.role = "tab";
-    tab.className = existingTab.className;
+    tab.className = inactiveTab.className;
     tab.innerHTML = `${ICON_SVG} pair-review`;
-    // Ensure our tab is never marked as the active/selected one
     tab.setAttribute("aria-selected", "false");
     tab.classList.add("pair-review-tab");
     return tab;
