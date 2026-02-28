@@ -9,10 +9,9 @@
   // The pair-review logo — rotated infinity/link path from the app
   const PR_LOGO_PATH = '<path transform="rotate(-50 12 12)" d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.356-8-5.096 0-5.096 8 0 8 5.223 0 7.26-8 12.356-8z"/>';
 
-  // GitHub tab icon — uses octicon layout classes but keeps brand color.
-  // At 16px the 2.5 stroke-width from the 24px original looks blobby,
-  // so we thin it to 2 for a crisper render.
-  const TAB_ICON_SVG = `<svg aria-hidden="true" focusable="false" class="octicon mr-2 d-none d-sm-inline-block" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" display="inline-block" overflow="visible" style="vertical-align:text-bottom">${PR_LOGO_PATH}</svg>`;
+  // GitHub tab icon — render at 24px (same as the app) so the infinity
+  // loops have room to breathe.  At 16px the stroke fills in the loops.
+  const TAB_ICON_SVG = `<svg aria-hidden="true" focusable="false" class="octicon mr-2 d-none d-sm-inline-block" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" display="inline-block" overflow="visible" style="vertical-align:text-bottom">${PR_LOGO_PATH}</svg>`;
 
   // Graphite button icon
   const BUTTON_ICON_SVG = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${PR_LOGO_PATH}</svg>`;
