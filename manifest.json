@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Review in pair-review",
+  "version": "1.0.0",
+  "description": "Adds a button to GitHub and Graphite PR pages to open the PR in pair-review for AI-assisted code review.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://github.com/*/*/pull/*",
+        "https://app.graphite.dev/github/pr/*",
+        "https://app.graphite.com/github/pr/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
