@@ -9,8 +9,8 @@
   // The pair-review logo — rotated infinity/link path from the app
   const PR_LOGO_PATH = '<path transform="rotate(-50 12 12)" d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.356-8-5.096 0-5.096 8 0 8 5.223 0 7.26-8 12.356-8z"/>';
 
-  // GitHub tab icon — styled to match native octicons
-  const TAB_ICON_SVG = `<svg aria-hidden="true" focusable="false" class="octicon fg-muted mr-2 d-none d-sm-inline-block" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" display="inline-block" overflow="visible" style="vertical-align:text-bottom">${PR_LOGO_PATH}</svg>`;
+  // GitHub tab icon — uses octicon layout classes but keeps brand color
+  const TAB_ICON_SVG = `<svg aria-hidden="true" focusable="false" class="octicon mr-2 d-none d-sm-inline-block" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#e67e22" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" display="inline-block" overflow="visible" style="vertical-align:text-bottom">${PR_LOGO_PATH}</svg>`;
 
   // Graphite button icon
   const BUTTON_ICON_SVG = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${PR_LOGO_PATH}</svg>`;
