@@ -11,7 +11,7 @@
 
   // GitHub tab icon — skip the "octicon" class which forces 16px sizing.
   // Use our own class for layout and render at 24px like the app.
-  const TAB_ICON_SVG = `<svg aria-hidden="true" focusable="false" class="pair-review-tab-icon mr-2 d-none d-sm-inline-block" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${PR_LOGO_PATH}</svg>`;
+  const TAB_ICON_SVG = `<svg aria-hidden="true" focusable="false" class="pair-review-tab-icon mr-1 d-none d-sm-inline-block" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${PR_LOGO_PATH}</svg>`;
 
   // Graphite button icon
   const BUTTON_ICON_SVG = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${PR_LOGO_PATH}</svg>`;
