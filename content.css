@@ -6,10 +6,12 @@
   gap: 6px;
 }
 
-.pair-review-tab svg {
-  width: 16px;
-  height: 16px;
+.pair-review-tab-icon {
+  width: 24px;
+  height: 24px;
+  display: inline-block;
   vertical-align: text-bottom;
+  overflow: visible;
 }
 
 /* Graphite: standalone button in PR header */
