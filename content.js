@@ -58,25 +58,23 @@
   }
 
   function injectGitHub(pr) {
-    // GitHub PR header actions — the <div> that holds "Code ▾" button
-    // Selector targets the flex container in the PR header
+    // Anchor on the "Code" dropdown — a <get-repo> custom element in the
+    // PR header — then walk up to the flex container that holds it and
+    // the "Edit" button.  This is resilient to class-name churn.
     const targets = [
-      // New GitHub UI (2024+): header actions area
-      () => document.querySelector(".gh-header-actions"),
-      // Fallback: the flex row that contains the PR title + buttons
-      () => {
-        const codeBtn = document.querySelector(
-          'get-repo details summary, #code-tab, [data-hotkey="t"]'
-        );
-        return codeBtn?.closest(".d-flex, .flex-row")?.parentElement;
-      },
+      // The <get-repo> element wrapping the "Code" dropdown
+      () => document.querySelector("get-repo")?.parentElement,
+      // Fallback: the "Edit" button lives in the same container
+      () =>
+        document
+          .querySelector('.gh-header-show button[aria-label="Edit"], .gh-header-show .js-title-edit-button')
+          ?.parentElement,
     ];
 
     for (const findTarget of targets) {
       const target = findTarget();
       if (target) {
         const btn = createButton(pr);
-        // Insert as the first child so it appears before other actions
         target.prepend(btn);
         return true;
       }
