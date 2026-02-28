@@ -52,7 +52,7 @@
     // selected/active styling.  CSS modules hashes change on every deploy,
     // so we can't hardcode class names.
     const inactiveTab = document.querySelector(
-      '[role="tablist"] a[role="tab"][aria-selected="false"]'
+      '[role="tablist"] a[role="tab"][tabindex="-1"]'
     );
     if (!inactiveTab) return null;
 
