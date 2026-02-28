@@ -62,7 +62,8 @@
     tab.href = href;
     tab.role = "tab";
     tab.className = inactiveTab.className;
-    tab.innerHTML = `${ICON_SVG} pair-review`;
+    const iconUrl = chrome.runtime.getURL("icons/icon-16.png");
+    tab.innerHTML = `<img aria-hidden="true" class="octicon fg-muted mr-2 d-none d-sm-inline-block" src="${iconUrl}" width="16" height="16" style="vertical-align:text-bottom">pair-review`;
     tab.setAttribute("aria-selected", "false");
     tab.classList.add("pair-review-tab");
     return tab;

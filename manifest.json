@@ -8,6 +8,16 @@
     "48": "icons/icon-48.png",
     "128": "icons/icon-128.png"
   },
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/icon-16.png"],
+      "matches": [
+        "https://github.com/*",
+        "https://app.graphite.dev/*",
+        "https://app.graphite.com/*"
+      ]
+    }
+  ],
   "content_scripts": [
     {
       "matches": [
