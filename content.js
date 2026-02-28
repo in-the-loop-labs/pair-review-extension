@@ -6,11 +6,14 @@
 
   const BUTTON_ID = "pair-review-open-btn";
 
-  // Inline SVG icon — matches GitHub's octicon format for tab icons
-  const ICON_SVG = `<svg aria-hidden="true" focusable="false" class="octicon fg-muted mr-2 d-none d-sm-inline-block" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M1.75 1h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 13H8.061l-2.574 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25v-8.5C0 1.784.784 1 1.75 1ZM1.5 2.75v8.5c0 .138.112.25.25.25h2.5v2.543l2.574-2.574.22-.219H14.25a.25.25 0 0 0 .25-.25v-8.5a.25.25 0 0 0-.25-.25H1.75a.25.25 0 0 0-.25.25ZM3.5 6.25a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5a.75.75 0 0 1-.75-.75Zm0 3a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1-.75-.75Z"/></svg>`;
+  // The pair-review logo — rotated infinity/link path from the app
+  const PR_LOGO_PATH = '<path transform="rotate(-50 12 12)" d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.356-8-5.096 0-5.096 8 0 8 5.223 0 7.26-8 12.356-8z"/>';
 
-  // Simpler icon for non-GitHub contexts (Graphite button)
-  const BUTTON_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"><path d="M1.75 1h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 13H8.061l-2.574 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25v-8.5C0 1.784.784 1 1.75 1ZM1.5 2.75v8.5c0 .138.112.25.25.25h2.5v2.543l2.574-2.574.22-.219H14.25a.25.25 0 0 0 .25-.25v-8.5a.25.25 0 0 0-.25-.25H1.75a.25.25 0 0 0-.25.25ZM3.5 6.25a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5a.75.75 0 0 1-.75-.75Zm0 3a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1-.75-.75Z"/></svg>`;
+  // GitHub tab icon — styled to match native octicons
+  const TAB_ICON_SVG = `<svg aria-hidden="true" focusable="false" class="octicon fg-muted mr-2 d-none d-sm-inline-block" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" display="inline-block" overflow="visible" style="vertical-align:text-bottom">${PR_LOGO_PATH}</svg>`;
+
+  // Graphite button icon
+  const BUTTON_ICON_SVG = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${PR_LOGO_PATH}</svg>`;
 
   // ---------------------------------------------------------------------------
   // URL parsing
@@ -62,8 +65,7 @@
     tab.href = href;
     tab.role = "tab";
     tab.className = inactiveTab.className;
-    const iconUrl = chrome.runtime.getURL("icons/icon-16.png");
-    tab.innerHTML = `<img aria-hidden="true" class="octicon fg-muted mr-2 d-none d-sm-inline-block" src="${iconUrl}" width="16" height="16" style="vertical-align:text-bottom">pair-review`;
+    tab.innerHTML = `${TAB_ICON_SVG}pair-review`;
     tab.setAttribute("aria-selected", "false");
     tab.classList.add("pair-review-tab");
     return tab;
