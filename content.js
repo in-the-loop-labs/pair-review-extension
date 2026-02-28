@@ -39,13 +39,30 @@
     const a = document.createElement("a");
     a.id = BUTTON_ID;
     a.href = href;
-    a.className =
-      pr.site === "graphite"
-        ? "pair-review-btn pair-review-btn--graphite"
-        : "pair-review-btn";
+    a.className = "pair-review-btn";
     a.title = "Open in pair-review";
     a.innerHTML = `${ICON_SVG}<span>pair-review</span>`;
     return a;
+  }
+
+  function createGitHubTab(pr) {
+    const href = `pair-review://pr/${pr.owner}/${pr.repo}/${pr.number}`;
+
+    // Find an existing tab to clone its classes (CSS modules hashes change
+    // on every deploy, so we can't hardcode them).
+    const existingTab = document.querySelector('[role="tablist"] a[role="tab"]');
+    if (!existingTab) return null;
+
+    const tab = document.createElement("a");
+    tab.id = BUTTON_ID;
+    tab.href = href;
+    tab.role = "tab";
+    tab.className = existingTab.className;
+    tab.innerHTML = `${ICON_SVG} pair-review`;
+    // Ensure our tab is never marked as the active/selected one
+    tab.setAttribute("aria-selected", "false");
+    tab.classList.add("pair-review-tab");
+    return tab;
   }
 
   // ---------------------------------------------------------------------------
@@ -58,28 +75,17 @@
   }
 
   function injectGitHub(pr) {
-    // Anchor on the "Code" dropdown — a <get-repo> custom element in the
-    // PR header — then walk up to the flex container that holds it and
-    // the "Edit" button.  This is resilient to class-name churn.
-    const targets = [
-      // The <get-repo> element wrapping the "Code" dropdown
-      () => document.querySelector("get-repo")?.parentElement,
-      // Fallback: the "Edit" button lives in the same container
-      () =>
-        document
-          .querySelector('.gh-header-show button[aria-label="Edit"], .gh-header-show .js-title-edit-button')
-          ?.parentElement,
-    ];
+    // Insert as a tab in the PR tab nav (Conversation | Commits | … | Files changed)
+    // using role="tablist" as the stable anchor.  Clone classes from a
+    // sibling tab so CSS-modules hashes are always correct.
+    const tablist = document.querySelector('[role="tablist"]');
+    if (!tablist) return false;
 
-    for (const findTarget of targets) {
-      const target = findTarget();
-      if (target) {
-        const btn = createButton(pr);
-        target.prepend(btn);
-        return true;
-      }
-    }
-    return false;
+    const tab = createGitHubTab(pr);
+    if (!tab) return false;
+
+    tablist.appendChild(tab);
+    return true;
   }
 
   function injectGraphite(pr) {

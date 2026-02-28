@@ -1,15 +1,28 @@
-/* pair-review Chrome extension — button styles */
+/* pair-review Chrome extension — styles */
 
+/* GitHub: tab in PR tab nav.  Most styling comes from cloned sibling
+   classes; we only need minor tweaks for the icon and gap. */
+.pair-review-tab {
+  gap: 6px;
+}
+
+.pair-review-tab svg {
+  width: 16px;
+  height: 16px;
+  vertical-align: text-bottom;
+}
+
+/* Graphite: standalone button in PR header */
 .pair-review-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 12px;
+  padding: 4px 12px;
   border: 1px solid var(--borderColor-default, var(--color-border-default, #d1d9e0));
-  border-radius: 6px;
+  border-radius: 8px;
   background: var(--bgColor-default, var(--color-canvas-default, #fff));
   color: var(--fgColor-default, var(--color-fg-default, #1f2328));
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
   line-height: 20px;
@@ -21,7 +34,6 @@
 
 .pair-review-btn:hover {
   background: var(--bgColor-muted, var(--color-canvas-subtle, #f6f8fa));
-  border-color: var(--borderColor-default, var(--color-border-default, #d1d9e0));
   text-decoration: none;
 }
 
@@ -33,11 +45,4 @@
   width: 16px;
   height: 16px;
   flex-shrink: 0;
-}
-
-/* Graphite-specific overrides */
-.pair-review-btn--graphite {
-  padding: 4px 12px;
-  font-size: 13px;
-  border-radius: 8px;
 }
