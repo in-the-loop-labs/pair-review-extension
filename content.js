@@ -39,20 +39,27 @@
   // Button creation
   // ---------------------------------------------------------------------------
 
+  function openInPairReview(pr) {
+    chrome.runtime.sendMessage({
+      action: "openPR",
+      owner: pr.owner,
+      repo: pr.repo,
+      number: pr.number,
+    });
+  }
+
   function createButton(pr) {
-    const href = `pair-review://pr/${pr.owner}/${pr.repo}/${pr.number}`;
-    const a = document.createElement("a");
-    a.id = BUTTON_ID;
-    a.href = href;
-    a.className = "pair-review-btn";
-    a.title = "Open in pair-review";
-    a.innerHTML = `${BUTTON_ICON_SVG}<span>pair-review</span>`;
-    return a;
+    const btn = document.createElement("button");
+    btn.id = BUTTON_ID;
+    btn.type = "button";
+    btn.className = "pair-review-btn";
+    btn.title = "Open in pair-review";
+    btn.innerHTML = `${BUTTON_ICON_SVG}<span>pair-review</span>`;
+    btn.addEventListener("click", () => openInPairReview(pr));
+    return btn;
   }
 
   function createGitHubTab(pr) {
-    const href = `pair-review://pr/${pr.owner}/${pr.repo}/${pr.number}`;
-
     // Clone classes from an INACTIVE tab so we don't inherit the
     // selected/active styling.  CSS modules hashes change on every deploy,
     // so we can't hardcode class names.
@@ -63,12 +70,16 @@
 
     const tab = document.createElement("a");
     tab.id = BUTTON_ID;
-    tab.href = href;
+    tab.href = "#";
     tab.role = "tab";
     tab.className = inactiveTab.className;
     tab.innerHTML = `${TAB_ICON_SVG}pair-review`;
     tab.setAttribute("aria-selected", "false");
     tab.classList.add("pair-review-tab");
+    tab.addEventListener("click", (e) => {
+      e.preventDefault();
+      openInPairReview(pr);
+    });
     return tab;
   }
 
